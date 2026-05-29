@@ -1,0 +1,41 @@
+# ───────────────────────────────────────────────────────────────
+# .gitignore — kyc-screener-mistral
+# Empêche tout commit de données réelles (PII / RGPD) et d'artefacts
+# lourds. Ces fichiers RESTENT en local ; ils ne partent jamais sur GitHub.
+# ───────────────────────────────────────────────────────────────
+
+# --- Sorties contenant des DONNÉES PERSONNELLES RÉELLES (RGPD) ---
+# Générées par src/pipeline_reel.py sur un vrai dossier client.
+# Contiennent noms, dates de naissance, adresses, SIREN réel, tokens Pappers.
+fixtures/extraction-early.json
+fixtures/pappers-early.json
+fixtures/verdict.md
+fixtures/extraction-early-brute.txt
+# Filet de sécurité : toute sortie nommée *-early.json
+fixtures/*-early.json
+
+# --- Base externe volumineuse (publique, mais regénérable, ~62 Mo) ---
+data/
+
+# --- Environnement Python isolé ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- Métadonnées macOS ---
+.DS_Store
+
+# --- Notes de travail éditorial (local uniquement, ne pas publier) ---
+notes/
+
+# --- Matériel Étoile Conseil / expérience séance 1-2 (local, hors publication) ---
+fixtures/etoile-conseil.txt
+fixtures/sortie-correcte.json
+fixtures/sortie-mistral.json
+fixtures/verdict-correct.md
+fixtures/verdict-rabote.md
+fixtures/european_cases.json
+src/mistral_doc_reader.py
+src/pipeline_kyc.py
+src/local_validate.py
+src/run_test_battery.py

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Transcription fidèle du bloc output_schema de managed-agent-cookbooks/kyc-screener/subagents/doc-reader.yaml (anthropics/financial-services, Apache-2.0). Les patterns sont repris au caractère près, y compris l'asymétrie legal_name vs ubo name. Ne PAS corriger ce fichier : il sert de variable de contrôle pour l'expérience.",
+  "title": "kyc-doc-reader output (faithful copy from anthropics/financial-services)",
+  "type": "object",
+  "required": ["packet_id", "entity", "ubos"],
+  "additionalProperties": false,
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legal_name": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9 .,&_/-]+$"
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "ubos": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9 .,'_-]+$"
+          },
+          "pct": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

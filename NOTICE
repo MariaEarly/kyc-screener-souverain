@@ -1,0 +1,17 @@
+KYC Screener — portage souverain (Mistral)
+Copyright 2026 Maria Garcia / Early Brief
+
+Ce projet inclut de la matière dérivée de :
+
+  anthropics/financial-services
+  https://github.com/anthropics/financial-services
+  Copyright Anthropic, sous licence Apache License, Version 2.0.
+
+En particulier, le fichier schema/doc-reader.anthropic-faithful.schema.json est
+une transcription fidèle du bloc `output_schema` de
+managed-agent-cookbooks/kyc-screener/subagents/doc-reader.yaml de ce dépôt.
+Aucune correction n'y a été apportée : il sert de variable de contrôle.
+
+Ce travail est indépendant. Il n'est ni produit, ni endossé, ni sponsorisé par
+Anthropic. La mention « KYC Screener » et le nom « Anthropic » sont employés à
+titre nominatif et descriptif uniquement.
